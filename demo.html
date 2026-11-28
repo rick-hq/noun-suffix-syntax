@@ -58,3 +58,35 @@ textarea {
 .nss-badge.fictional { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
 .nss-badge.deeptime { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
 .nss-year { font-family: ui-monospace, monospace; font-weight: 700; }
+</style>
+<script>
+  let currentMode = 'pills';
+window.addEventListener('DOMContentLoaded', () => {
+  const h1 = document.createElement('h1');
+  h1.textContent = 'Noun Suffix Syntax (NSS v1.1)';
+  const sub = document.createElement('p');
+  sub.className = 'subtitle';
+  sub.textContent = 'Paste any NSS-formatted text below to render inline pill badges.';
+  const bar = document.createElement('div');
+  bar.className = 'controls';
+  // Chunk 2: Builds the 5 buttons and click handlers
+const modes = [['pills', 'Pill Badges'], ['raw', 'Raw NSS'], ['clean', 'Hide Tags']];
+modes.forEach(([id, label], i) => {
+  const b = document.createElement('button');
+  b.id = 'btn-' + id; b.textContent = label;
+  if (i === 0) b.className = 'active';
+  b.onclick = () => {
+    currentMode = id;
+    document.querySelectorAll('.controls button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); render();
+  };
+  bar.appendChild(b);
+});
+const ins = document.createElement('button'); ins.textContent = 'Insert ••';
+ins.onclick = () => {
+  const s = box.selectionStart;
+  box.value = box.value.slice(0, s) + '••' + box.value.slice(box.selectionEnd);
+  box.selectionStart = box.selectionEnd = s + 1; box.focus(); render();
+};
+bar.appendChild(ins);
+  
