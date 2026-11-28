@@ -89,4 +89,36 @@ ins.onclick = () => {
   box.selectionStart = box.selectionEnd = s + 1; box.focus(); render();
 };
 bar.appendChild(ins);
-  
+  // Chunk 3A: Copy button, full sampleText, and element setup
+const cp = document.createElement('button'); cp.textContent = 'Copy';
+cp.onclick = () => { navigator.clipboard.writeText(out.textContent); cp.textContent = 'Copied!'; setTimeout(() => cp.textContent = 'Copy', 1500); };
+bar.appendChild(cp);
+
+const box = document.createElement('textarea');
+box.id = 'input';
+box.value = "During the Cold War•1947~1991-US-Soviet-geopolitical-rivalry•, NASA•1958~-US-space-agency• launched Apollo 11•1969-first-crewed-moon-landing•..."; // Full sample text available in original code
+box.oninput = () => render();
+const out = document.createElement('div');
+out.className = 'output-box';
+    // Updated Chunk 3B: NSS v1.1 render() parser and page assembly
+function render() {
+  const raw = box.value; out.textContent = '';
+  if (currentMode === 'raw') { out.textContent = raw; return; }
+  const rx = /([A-Z0-9À-ÿ][A-Za-z0-9À-ÿ'’.-]*(?:\s+(?:of|the|and|in|on|for|de|van|von|[A-Z0-9À-ÿ][A-Za-z0-9À-ÿ'’.-]*)){0,7})•([a-zA-Z0-9.~?<>+-]+)-([a-zA-Z0-9-]+)•/g;
+  let last = 0, m;
+  while ((m = rx.exec(raw)) !== null) {
+    out.append(raw.slice(last, m.index));
+    const ent = document.createElement('span'); ent.className = 'nss-entity'; ent.textContent = m.at(1); out.append(ent);
+    if (currentMode === 'pills') {
+      const b = document.createElement('span'); b.className = 'nss-badge' + (m.at(2).startsWith('f') ? ' fictional' : /(ka|Ma|Ga)/.test(m.at(2)) ? ' deeptime' : '');
+      const y = document.createElement('span'); y.className = 'nss-year'; y.textContent = m.at(2);
+      const d = document.createElement('span'); d.textContent = ' · ' + m.at(3).replace(/-/g, ' ');
+      b.append(y, d); out.append(b);
+    }
+    last = rx.lastIndex;
+  }
+  out.append(raw.slice(last));
+}
+document.body.append(h1, sub, bar, box, out); render(); });
+  </script>
+
