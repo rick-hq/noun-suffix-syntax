@@ -3,4 +3,6 @@ Long after Earth•b4.54Ga~-terrestrial-inner-planet• cooled and Triceratops�
 
 During the Cold War•1947~1991-US-Soviet-geopolitical-rivalry•, NASA•1958~-US-space-agency• launched Apollo 11•1969-first-crewed-moon-landing•...
 
+<textarea id="input" oninput="render()">During the Cold War<1947~1991-US-Soviet-geopolitical-rivalry>, NASA<1958~-US-space-agency> launched Apollo 11<1969-first-crewed-moon-landing>, advancing celestial mechanics studied since Aristotle<b384~b322-Greek-polymath>. Long before human civilization, Chicxulub Impactor<b66Ma-Cretaceous-ending-asteroid> ended the reign of Tyrannosaurus rex<b68Ma~b66Ma-Late-Cretaceous-theropod>, while legends like King Arthur<fc500-legendary-British-ruler> shaped medieval lore.</textarea
+
 --
