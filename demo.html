@@ -113,7 +113,7 @@ function render() {
       const b = document.createElement('span'); b.className = 'nss-badge' + (m.at(2).startsWith('f') ? ' fictional' : /(ka|Ma|Ga)/.test(m.at(2)) ? ' deeptime' : '');
       const y = document.createElement('span'); y.className = 'nss-year'; y.textContent = m.at(2);
       const d = document.createElement('span'); d.textContent = ' · ' + m.at(3).replace(/-/g, ' ');
-      b.append(y, d); out.append(b);
+      b.append('•',y, d,'•'); out.append(b);
     }
     last = rx.lastIndex;
   }
